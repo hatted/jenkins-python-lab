@@ -68,6 +68,22 @@ pipeline {
                 '''
             }
         }
+        stage('Build Docker image') {
+            steps {
+                sh 'docker build -t jenkins-python-lab:${BUILD_NUMBER} .'
+            }
+        }
+        stage('Build and test Docker image') {
+            steps {
+                sh '''
+                    set -eu
+                    command -v docker
+                    docker info
+                    docker build -t jenkins-python-lab:${BUILD_NUMBER} .
+                    docker run --rm jenkins-python-lab:${BUILD_NUMBER}
+                '''
+            }
+        }
     }
     post {
         always {
