@@ -13,7 +13,9 @@ pipeline {
                 sh '''
                     set -eu
                     /opt/homebrew/opt/python@3.15/bin/python3.15 --version
-                    /opt/homebrew/opt/python@3.15/bin/python3.15 -m venv .venv
+                    // /opt/homebrew/opt/python@3.15/bin/python3.15 -m venv .venv
+                    /opt/homebrew/opt/python@3.15/bin/python3.15 -m venv --clear .venv
+                    .venv/bin/python --version
                     .venv/bin/python -m pip install --upgrade pip
                     .venv/bin/python -m pip install -e '.[dev]'
                 '''
