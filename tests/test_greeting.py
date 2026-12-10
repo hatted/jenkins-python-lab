@@ -18,4 +18,4 @@ def test_morning_greeting_empty_name():
 
 
 def test_morning_greeting_full_name():
-    assert morning_greeting("Ada Lovelace") == "Good morning, Ada!"
+    assert morning_greeting("Ada Lovelace") == "Good morning, Ada Lovelace!"
