@@ -1,4 +1,4 @@
-import os
+# import os
 
 def greeting(name: str) -> str:
     return f"Hello, {name}!"
