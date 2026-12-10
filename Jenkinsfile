@@ -1,4 +1,8 @@
 pipeline {
+    parameters {
+        booleanParam(name: 'DEPLOY_TO_STAGING', defaultValue: false,
+                    description: 'Run the classroom-only simulated staging step')
+    }
     agent any
     options {
         skipDefaultCheckout(true)
@@ -50,6 +54,18 @@ pipeline {
                     ls -lh dist
                 '''
                 archiveArtifacts artifacts: 'dist/*.whl', fingerprint: true
+            }
+        }
+        stage('Simulated staging deployment') {
+            when { expression { params.DEPLOY_TO_STAGING } }
+            steps {
+                input message: 'Approve the classroom-only simulated deployment?',
+                    ok: 'Approve'
+                sh '''
+                    set -eu
+                    echo "SIMULATION ONLY: would deploy build ${BUILD_NUMBER}"
+                    ls dist/*.whl
+                '''
             }
         }
     }
