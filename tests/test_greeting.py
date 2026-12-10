@@ -1,4 +1,4 @@
-from app.greeting import greeting
+from app.greeting import greeting, morning_greeting
 
 
 def test_greeting_uses_name():
