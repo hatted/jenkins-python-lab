@@ -42,6 +42,16 @@ pipeline {
                 '''
             }
         }
+        stage('Build wheel') {
+            steps {
+                sh '''
+                    set -eu
+                    .venv/bin/python -m build --wheel --outdir dist
+                    ls -lh dist
+                '''
+                archiveArtifacts artifacts: 'dist/*.whl', fingerprint: true
+            }
+        }
     }
     post {
         always {
